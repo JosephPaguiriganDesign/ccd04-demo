@@ -58,7 +58,7 @@
   }
   #topbar { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; height: 46px; }
   .pill {
-    height: 42px; padding: 0 14px; border-radius: 22px;
+    height: 44px; min-width: 44px; padding: 0 14px; border-radius: 22px;
     display: inline-flex; align-items: center; gap: 6px;
     font-family: var(--mono); font-weight: 800; font-size: 13px; letter-spacing: .04em;
     background: linear-gradient(#2A2C2E, #1E2022);
@@ -74,8 +74,8 @@
   #dateBtn.off { color: #8A8D94; border-color: #34373A; }
   #flipBtn { margin-left: auto; }
   #status {
-    position: absolute; left: 50%; transform: translateX(-50%);
-    top: calc(var(--safe-top) + 60px); z-index: 6;
+    position: fixed; left: 50%; transform: translateX(-50%);
+    top: calc(var(--safe-top) + 60px); z-index: 60;
     font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: .04em;
     padding: 6px 12px; border-radius: 14px; white-space: nowrap;
     background: rgba(16,18,12,.88); border: 1px solid #5E7A1C; color: var(--lime);
@@ -114,9 +114,11 @@
     position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; justify-content: center;
     display: flex; gap: 6px; align-items: center;
   }
+  #vfArea.is-gated #srcRow { display: none; }
   .srcbtn {
+    min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
     font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: .05em;
-    padding: 7px 10px; border-radius: 9px; color: #E6E8EC;
+    padding: 0 12px; border-radius: 9px; color: #E6E8EC;
     background: rgba(14,15,15,.72); border: 1px solid rgba(255,255,255,.16);
     backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
     white-space: nowrap;
@@ -147,7 +149,7 @@
   #gate p { margin: 0; font-size: 12px; color: #9A9DA4; line-height: 1.35; max-width: 280px; }
   #gate .alt { display: flex; gap: 8px; margin-top: 2px; }
   .gatealt {
-    min-height: 40px; padding: 0 14px; border-radius: 12px;
+    min-height: 44px; padding: 0 14px; border-radius: 12px;
     font-family: var(--mono); font-weight: 800; font-size: 12px; letter-spacing: .05em; color: #E6E8EC;
     background: #232527; border: 1px solid #3A3D41;
   }
@@ -182,7 +184,7 @@
     display: flex; align-items: center; padding: 3px; border-radius: 23px; height: 46px;
     background: #C3C5CC; box-shadow: inset 0 2px 4px rgba(0,0,0,.18), inset 0 -1px 0 rgba(255,255,255,.6);
   }
-  .zoom { width: 40px; height: 40px; border-radius: 20px; font-family: var(--mono); font-weight: 900; font-size: 13px; color: #6A6D75; }
+  .zoom { width: 44px; height: 44px; border-radius: 22px; font-family: var(--mono); font-weight: 900; font-size: 13px; color: #6A6D75; }
   .zoom.on { background: radial-gradient(circle at 50% 35%, #2C2E31, #131415); color: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.4); }
   #evWrap {
     flex: 1 1 auto; min-width: 0; height: 46px; border-radius: 23px; position: relative;
@@ -238,7 +240,8 @@
   }
   #shutter i { width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #FF8A4A, #F24E12); box-shadow: 0 1px 3px rgba(0,0,0,.35); display: block; }
   #shutter:active { transform: scale(.94); }
-  #shutter:disabled { opacity: .6; }
+  #shutter:disabled { opacity: .45; cursor: not-allowed; }
+  .siteLink { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; font-family: var(--mono); font-size: 10px; font-weight: 800; letter-spacing: .06em; color: #2E3136; text-decoration: underline; text-underline-offset: 2px; }
 
   /* ---------- SHEETS ---------- */
   .sheet {
@@ -254,7 +257,7 @@
   .sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: #4A4D53; margin: 0 auto 10px; }
   .sheet h3 { margin: 0; font-family: var(--mono); font-size: 15px; font-weight: 900; letter-spacing: .1em; }
   .sheetHead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .closeX { width: 36px; height: 36px; border-radius: 18px; background: #2A2C2E; color: #D5D7DC; font-size: 18px; }
+  .closeX { width: 44px; height: 44px; border-radius: 22px; background: #2A2C2E; color: #D5D7DC; font-size: 18px; }
   #scrim { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 25; opacity: 0; pointer-events: none; transition: opacity .25s; }
   #scrim.on { opacity: 1; pointer-events: auto; }
   .secLbl { font-family: var(--mono); font-size: 10px; font-weight: 900; letter-spacing: .1em; color: #8A8D94; margin: 8px 2px 6px; }
@@ -325,7 +328,7 @@
       <button class="pill" id="flipBtn" aria-label="Flip camera">FLIP &#8635;</button>
     </div>
     <div id="status" role="status"></div>
-    <div id="vfArea">
+    <div id="vfArea" class="is-gated">
       <div id="vf" class="gated">
         <canvas id="view"></canvas>
         <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
@@ -361,14 +364,14 @@
         <button class="zoom on" data-zoom="1">1&times;</button>
         <button class="zoom" data-zoom="2">2&times;</button>
       </div>
-      <div id="evWrap" role="slider" aria-label="Exposure" aria-valuemin="-2" aria-valuemax="2">
-        <span class="lbl">EV</span>
+      <div id="evWrap" role="slider" aria-label="Brightness" aria-valuemin="-2" aria-valuemax="2">
+        <span class="lbl">BRIGHT</span>
         <div id="evTrack"><div id="evTicks"></div><div id="evKnob"></div></div>
         <span id="evVal">+0.0</span>
       </div>
     </div>
     <div id="chipBay">
-      <div id="chipBayHead"><span>CHIP BAY &middot; TAP TO SNAP</span><button id="trayOpenTop">TRAY &#9652;</button></div>
+      <div id="chipBayHead"><span>LOOKS &middot; SWAP CHIP</span><a class="siteLink" href="https://josephpaguirigandesign.github.io/ccd04-site/" target="_blank" rel="noopener">PRODUCT SITE &#8599;</a></div>
       <div id="chips"></div>
     </div>
     <div id="bottomRow">
@@ -376,7 +379,7 @@
         <span class="ico" id="rollThumb"><span class="empty"></span><span id="rollCount"></span></span>
         <span class="lbl">ROLL</span>
       </button>
-      <button id="shutter" aria-label="Shutter"><i></i></button>
+      <button id="shutter" aria-label="Shutter" disabled><i></i></button>
       <button class="side" id="trayBtn" aria-label="Open chip tray">
         <span class="ico"><span id="trayIco"><i style="background:#3DCCF5"></i><i style="background:#FF5A1F"></i><i style="background:#FF9F0A"></i><i style="background:#ADB2BD"></i></span></span>
         <span class="lbl">TRAY</span>
@@ -877,8 +880,8 @@
       if (caps && caps.torch) tr.applyConstraints({ advanced: [{ torch: state.flash === "on" }] }).catch(function () {});
     } catch (e) {}
   }
-  function showGate(msg) { $("gate").classList.remove("hidden"); $("vf").classList.add("gated"); if (msg) $("gateMsg").textContent = msg; }
-  function hideGate() { $("gate").classList.add("hidden"); $("vf").classList.remove("gated"); }
+  function showGate(msg) { $("gate").classList.remove("hidden"); $("vf").classList.add("gated"); $("vfArea").classList.add("is-gated"); $("shutter").disabled = true; if (msg) $("gateMsg").textContent = msg; }
+  function hideGate() { $("gate").classList.add("hidden"); $("vf").classList.remove("gated"); $("vfArea").classList.remove("is-gated"); $("shutter").disabled = false; }
 
   document.addEventListener("visibilitychange", function () {
     var v = $("video");
@@ -925,6 +928,7 @@
     if (capturing) return;
     capturing = true;
     unlockAudio();
+    if ($("vf").classList.contains("gated")) return;
     $("shutter").disabled = true;
     var useFrontFlash = frontFlashActive();
     var fire = function () {
@@ -957,7 +961,7 @@
   }
   function finish() {
     capturing = false;
-    $("shutter").disabled = false;
+    $("shutter").disabled = $("vf").classList.contains("gated");
     $("screenFlash").classList.remove("burst");
     setTimeout(function () { if (!frontFlashActive()) $("screenFlash").classList.remove("on"); }, 200);
   }
@@ -996,18 +1000,24 @@
     $("shareAllBtn").disabled = !roll.length;
   }
   function fileName(s) { return "CCD04_" + s.chip.replace(/[^A-Z0-9]+/g, "") + "_" + s.id + ".jpg"; }
+  function downloadShots(list) {
+    list.forEach(function (s, i) {
+      setTimeout(function () {
+        var a = document.createElement("a"); a.href = s.url; a.download = fileName(s); document.body.appendChild(a); a.click(); a.remove();
+      }, i * 350);
+    });
+    status("Saved JPEGs · open one to Save to Photos", false);
+  }
   function shareShots(list) {
     if (!list.length) return;
     var files = list.map(function (s) { return new File([s.blob], fileName(s), { type: "image/jpeg" }); });
     if (navigator.canShare && navigator.share && navigator.canShare({ files: files })) {
-      navigator.share({ files: files, title: "CCD 04 Photo Dump" }).catch(function () {});
-    } else {
-      list.forEach(function (s, i) {
-        setTimeout(function () {
-          var a = document.createElement("a"); a.href = s.url; a.download = fileName(s); document.body.appendChild(a); a.click(); a.remove();
-        }, i * 350);
+      navigator.share({ files: files, title: "CCD 04 Photo Dump" }).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        downloadShots(list);
       });
-      status("Saved JPEGs · open one to Save to Photos", false);
+    } else {
+      downloadShots(list);
     }
   }
   var inspectShot = null;
@@ -1154,7 +1164,7 @@
   $("shutter").addEventListener("click", doCapture);
   $("rollBtn").addEventListener("click", function () { renderRollGrid(); openSheet("rollSheet"); });
   $("trayBtn").addEventListener("click", function () { openSheet("traySheet"); });
-  $("trayOpenTop").addEventListener("click", function () { openSheet("traySheet"); });
+  if ($("trayOpenTop")) $("trayOpenTop").addEventListener("click", function () { openSheet("traySheet"); });
   $("scrim").addEventListener("click", closeSheets);
   Array.prototype.forEach.call(document.querySelectorAll("[data-close]"), function (b) { b.addEventListener("click", closeSheets); });
   $("selectBtn").addEventListener("click", function () { selectMode = !selectMode; selected = {}; renderRollGrid(); });
@@ -1167,6 +1177,7 @@
   $("inspectShare").addEventListener("click", function () { if (inspectShot) shareShots([inspectShot]); });
   $("inspectDelete").addEventListener("click", function () {
     if (!inspectShot) return;
+    if (!window.confirm("Delete this photo from your roll?")) return;
     roll = roll.filter(function (s) { return s.id !== inspectShot.id; });
     URL.revokeObjectURL(inspectShot.url); inspectShot = null;
     $("inspect").classList.remove("open"); updateRoll();
